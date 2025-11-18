@@ -1,0 +1,599 @@
+:root {
+    /* Modern Vibrant Palette */
+    --color-bg-gradient-start: #e0c3fc;
+    --color-bg-gradient-end: #8ec5fc;
+
+    --color-glass-bg: rgba(255, 255, 255, 0.7);
+    --color-glass-border: rgba(255, 255, 255, 0.5);
+    --color-glass-shadow: rgba(0, 0, 0, 0.1);
+
+    --color-primary: #6c5ce7;
+    /* Vibrant Violet */
+    --color-primary-hover: #5b4bc4;
+
+    --color-accent-red: #ff7675;
+    /* Soft Coral */
+    --color-accent-blue: #0984e3;
+    /* Bright Blue */
+    --color-text-main: #2d3436;
+    --color-text-muted: #636e72;
+
+    --font-ui: 'Outfit', sans-serif;
+    --font-hand: 'Patrick Hand', cursive;
+
+    --radius-lg: 20px;
+    --radius-md: 12px;
+    --radius-sm: 8px;
+    --radius-pill: 40px;
+}
+
+html,
+body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    /* Kill the scrollbar on the viewport */
+}
+
+body {
+    font-family: var(--font-ui);
+    background: linear-gradient(135deg, var(--color-bg-gradient-start) 0%, var(--color-bg-gradient-end) 100%);
+    color: var(--color-text-main);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* Background Animation */
+body::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 60%);
+    animation: rotateBg 20s linear infinite;
+    z-index: -1;
+}
+
+@keyframes rotateBg {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.85);
+    /* More opaque for better readability */
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    padding: 30px 40px;
+    /* Increased from 20px 30px */
+    width: 100%;
+    max-width: 900px;
+    /* Constrain height to viewport minus padding */
+    max-height: 98vh;
+    /* Maximize space */
+    overflow-y: hidden;
+    /* Hide vertical scrollbar as requested */
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    margin: auto;
+    /* Center vertically if space allows */
+    justify-content: center;
+    /* Center content vertically */
+}
+
+.sum-method-container {
+    width: 100%;
+}
+
+/* Header */
+.method-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+    /* Reduced margin */
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    padding-bottom: 10px;
+    /* Reduced padding */
+}
+
+.method-number {
+    background: var(--color-primary);
+    color: white;
+    width: 32px;
+    /* Smaller */
+    height: 32px;
+    /* Smaller */
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 700;
+    font-size: 1rem;
+    margin-right: 10px;
+    box-shadow: 0 3px 8px rgba(108, 92, 231, 0.3);
+}
+
+.method-header h2 {
+    margin: 0;
+    font-size: 1.2rem;
+    /* Smaller font */
+    color: var(--color-text-main);
+    font-weight: 600;
+}
+
+/* Number Line Section */
+.number-line-section {
+    margin-bottom: 15px;
+    position: relative;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: var(--radius-md);
+    padding: 10px 0;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.number-line-display {
+    position: relative;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    overflow-x: auto;
+    /* Enable horizontal scroll */
+    overflow-y: hidden;
+    padding: 0 20px;
+    scroll-behavior: smooth;
+    /* Restore scrollbar visibility */
+    scrollbar-width: auto;
+}
+
+/* Custom Scrollbar for Number Line */
+.number-line-display::-webkit-scrollbar {
+    height: 8px;
+    /* Visible height */
+}
+
+.number-line-display::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.05);
+    border-radius: 4px;
+    margin: 0 20px;
+}
+
+.number-line-display::-webkit-scrollbar-thumb {
+    background: #b2bec3;
+    border-radius: 4px;
+}
+
+.number-line-display::-webkit-scrollbar-thumb:hover {
+    background: #636e72;
+}
+
+/* Line positioning */
+.number-line-display .line {
+    position: absolute;
+    top: 50px;
+    left: 0;
+    /* right: 0; Removed to allow full scroll width via JS */
+    height: 3px;
+    /* Thinner line */
+    background-color: #b2bec3;
+    border-radius: 2px;
+    z-index: 1;
+}
+
+.number-points-container {
+    position: absolute;
+    top: 50px;
+    /* Align with line */
+    left: 0;
+    display: flex;
+    z-index: 2;
+    height: 0;
+    /* Wrapper shouldn't take space */
+}
+
+.number-point {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 40px;
+    transform: translateX(-50%);
+    /* Center point on its coordinate */
+}
+
+/* Tick Mark */
+.line-mark {
+    width: 2px;
+    height: 8px;
+    background-color: #b2bec3;
+    margin-top: -1px;
+    /* Slight overlap with line */
+    margin-bottom: 2px;
+    /* Closer numbers */
+    border-radius: 2px;
+}
+
+/* Number Text */
+.number-point span {
+    font-family: var(--font-hand);
+    font-size: 16px;
+    color: var(--color-text-muted);
+    width: 24px;
+    height: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Minor numbers (intermediate) */
+.number-point span.minor-number {
+    font-size: 12px;
+    /* Smaller */
+    color: #b2bec3;
+    /* Lighter color */
+    font-weight: 400;
+    margin-top: 2px;
+    /* Slight offset */
+}
+
+/* Major numbers (tens) */
+.number-point span.major-number {
+    font-size: 18px;
+    /* Slightly larger for emphasis */
+    font-weight: 700;
+    color: var(--color-text-main);
+}
+
+/* Active States */
+.number-point.circled span {
+    background-color: var(--color-accent-red);
+    color: white;
+    transform: scale(1.1);
+    box-shadow: 0 2px 5px rgba(255, 118, 117, 0.4);
+    font-weight: bold;
+}
+
+.number-point.boxed span {
+    background-color: var(--color-primary);
+    color: white;
+    border-radius: 6px;
+    transform: scale(1.1);
+    box-shadow: 0 2px 5px rgba(108, 92, 231, 0.4);
+    font-weight: bold;
+}
+
+/* SVG Jumps */
+#jumpSvg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 3;
+    pointer-events: none;
+    overflow: visible;
+}
+
+#jumpSvg path {
+    fill: none;
+    stroke: var(--color-accent-blue);
+    stroke-width: 2px;
+    /* Thinner stroke */
+    stroke-linecap: round;
+    filter: drop-shadow(0 2px 3px rgba(9, 132, 227, 0.3));
+}
+
+#jumpSvg text {
+    font-family: var(--font-hand);
+    font-size: 14px;
+    fill: var(--color-accent-blue);
+    font-weight: bold;
+}
+
+/* Equation Display */
+.equation-display {
+    font-family: var(--font-hand);
+    font-size: 36px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 5px 0 10px;
+    /* Reduced bottom margin */
+    gap: 8px;
+}
+
+.equation-display .red-text {
+    color: var(--color-accent-red);
+}
+
+.equation-display .blue-text {
+    color: var(--color-accent-blue);
+}
+
+.equation-display .black-text {
+    color: var(--color-text-main);
+}
+
+/* Controls */
+.input-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+    /* Reduced from 15px */
+}
+
+.number-pill-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+}
+
+.number-pill-group label {
+    font-size: 0.8rem;
+    /* Slightly larger for readability */
+    color: var(--color-text-muted);
+    font-weight: 700;
+    /* Bolder */
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.number-pill {
+    display: flex;
+    align-items: center;
+    background: white;
+    padding: 2px;
+    border-radius: var(--radius-pill);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.number-pill:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.number-pill.red-pill {
+    border-bottom: 2px solid var(--color-accent-red);
+}
+
+.number-pill.blue-pill {
+    border-bottom: 2px solid var(--color-accent-blue);
+}
+
+.pill-btn {
+    background: #f1f2f6;
+    border: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    font-size: 16px;
+    color: var(--color-text-main);
+    cursor: pointer;
+    transition: background 0.2s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.pill-btn:hover {
+    background: #dfe6e9;
+}
+
+.pill-value {
+    font-family: var(--font-hand);
+    font-size: 22px;
+    /* Slightly larger */
+    width: 32px;
+    text-align: center;
+    font-weight: bold;
+}
+
+/* Calculate Button */
+#calculateBtn {
+    background: linear-gradient(135deg, var(--color-primary) 0%, #a29bfe 100%);
+    color: white;
+    border: none;
+    padding: 8px 25px;
+    font-family: var(--font-ui);
+    font-size: 0.95rem;
+    /* Larger text */
+    font-weight: 700;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    box-shadow: 0 3px 8px rgba(108, 92, 231, 0.4);
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+#calculateBtn:hover:not(:disabled) {
+    transform: translateY(-1px) scale(1.02);
+    box-shadow: 0 5px 12px rgba(108, 92, 231, 0.5);
+}
+
+#calculateBtn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Checkbox */
+.checkbox-control {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: white;
+    padding: 6px 12px;
+    border-radius: var(--radius-pill);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.checkbox-control input[type="checkbox"] {
+    accent-color: var(--color-primary);
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    /* Reset margin */
+}
+
+.checkbox-control label {
+    font-size: 0.85rem;
+    /* Readable size */
+    cursor: pointer;
+    user-select: none;
+}
+
+/* Instructions */
+.instructions {
+    background: rgba(255, 249, 196, 0.6);
+    /* Softer yellow */
+    border-left: 3px solid #fbc531;
+    padding: 10px 15px;
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+    line-height: 1.4;
+    color: var(--color-text-main);
+}
+
+.instructions .bold-number {
+    font-weight: 700;
+    color: var(--color-primary);
+    margin-right: 5px;
+}
+
+/* Animations */
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.pulse-animation {
+    animation: pulse 0.5s ease-in-out;
+    color: var(--color-primary) !important;
+}
+
+.animate-change {
+    animation: popIn 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes popIn {
+    0% {
+        transform: scale(0.8);
+        opacity: 0.5;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+        /* On mobile, we might need body scroll if address bar hides stuff, 
+           but let's try to keep the card scrolling strategy for consistency 
+           with user request "sacaselo" (remove scroll). */
+    }
+
+    .glass-card {
+        max-height: calc(100vh - 20px);
+        /* Adjust for smaller padding */
+        padding: 20px;
+        margin: 0 auto;
+    }
+
+    .method-header h2 {
+        font-size: 1.1rem;
+    }
+
+    .equation-display {
+        font-size: 32px;
+        margin: 10px 0;
+    }
+
+    .input-controls {
+        gap: 15px;
+        justify-content: center;
+    }
+
+    /* Larger touch targets */
+    .pill-btn {
+        width: 36px;
+        height: 36px;
+        font-size: 20px;
+    }
+
+    .number-pill {
+        padding: 4px 8px;
+    }
+
+    .pill-value {
+        font-size: 24px;
+        width: 36px;
+    }
+
+    #calculateBtn {
+        width: 100%;
+        /* Full width button on mobile */
+        padding: 12px;
+        font-size: 1rem;
+        margin-top: 10px;
+    }
+
+    .checkbox-control {
+        width: 100%;
+        justify-content: center;
+        padding: 10px;
+    }
+
+    .checkbox-control input[type="checkbox"] {
+        width: 20px;
+        height: 20px;
+    }
+
+    .checkbox-control label {
+        font-size: 0.9rem;
+    }
+
+    .number-line-display {
+        padding: 0 10px;
+        /* Maximize space */
+    }
+
+    .instructions {
+        font-size: 0.9rem;
+    }
+}
