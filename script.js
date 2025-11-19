@@ -327,4 +327,26 @@ document.addEventListener('DOMContentLoaded', () => {
     resultSpan.textContent = currentNum1 + currentNum2;
     updateNumberLineHighlight(currentNum1, 'circled'); // Resalta el 4 inicialmente
     scrollToNumber(currentNum1); // Centra en el 4
+
+    // --- Dark Mode Logic ---
+    const themeToggleBtn = document.getElementById('themeToggle');
+    const body = document.body;
+
+    // Check localStorage for saved preference
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'dark') {
+        body.classList.add('dark-mode');
+        themeToggleBtn.textContent = '☀️';
+    }
+
+    themeToggleBtn.addEventListener('click', () => {
+        body.classList.toggle('dark-mode');
+        const isDark = body.classList.contains('dark-mode');
+
+        // Update icon
+        themeToggleBtn.textContent = isDark ? '☀️' : '🌙';
+
+        // Save preference
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    });
 });

@@ -1,105 +1,93 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
     <meta charset="UTF-8">
-    <title>Método 1 de 4: Practicar la suma básica</title>
-    <link rel="stylesheet" href="./style.css">
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suma Interactiva con Línea Numérica</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Patrick+Hand&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-    <!DOCTYPE html>
-    <html lang="es">
+    <button class="theme-toggle-btn" id="themeToggle" aria-label="Toggle Dark Mode">🌙</button>
+    <div class="background-decoration"></div>
+    <main class="glass-card">
+        <div class="sum-method-container">
+            <div class="method-header">
+                <div class="method-number">1</div>
+                <h2>Método 1 de 4: Practicar la suma básica</h2>
+            </div>
 
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Suma Interactiva con Línea Numérica</title>
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link
-            href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Patrick+Hand&display=swap"
-            rel="stylesheet">
-        <link rel="stylesheet" href="style.css">
-    </head>
-
-    <body>
-        <div class="background-decoration"></div>
-        <main class="glass-card">
-            <div class="sum-method-container">
-                <div class="method-header">
-                    <div class="method-number">1</div>
-                    <h2>Método 1 de 4: Practicar la suma básica</h2>
-                </div>
-
-                <div class="number-line-section">
-                    <div class="number-line-display" id="numberLineDisplay">
-                        <!-- La línea horizontal -->
-                        <div class="line"></div>
-                        <!-- Contenedor para los puntos numéricos (se extiende horizontalmente) -->
-                        <div class="number-points-container" id="numberPointsContainer"></div>
-                        <!-- SVG para los saltos animados y sus etiquetas -->
-                        <svg id="jumpSvg" width="100%" height="100%" viewBox="0 0 1000 100"
-                            preserveAspectRatio="xMidYMid meet">
-                            <defs>
-                                <!-- Flecha para los saltos que apunta hacia abajo sobre la línea -->
-                                <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="5" refY="10"
-                                    orient="auto">
-                                    <polygon points="0 0, 10 0, 5 10" fill="#0984e3" />
-                                </marker>
-                            </defs>
-                            <!-- Los paths y textos de los saltos se añadirán aquí con JS -->
-                        </svg>
-                    </div>
-                </div>
-
-                <div class="equation-display">
-                    <span id="num1Span" class="red-text">4</span> <span class="operator">+</span>
-                    <span id="num2Span" class="blue-text">5</span> <span class="operator">=</span>
-                    <span id="resultSpan" class="black-text">9</span>
-                </div>
-
-                <div class="input-controls">
-                    <div class="number-pill-group">
-                        <label>Empezar en el número:</label>
-                        <div class="number-pill red-pill" id="num1Pill">
-                            <button class="pill-btn minus-btn" data-target="num1">-</button>
-                            <span class="pill-value" id="num1PillValue">4</span>
-                            <button class="pill-btn plus-btn" data-target="num1">+</button>
-                        </div>
-                    </div>
-
-                    <div class="number-pill-group">
-                        <label>Sumar estos pasos:</label>
-                        <div class="number-pill blue-pill" id="num2Pill">
-                            <button class="pill-btn minus-btn" data-target="num2">-</button>
-                            <span class="pill-value" id="num2PillValue">5</span>
-                            <button class="pill-btn plus-btn" data-target="num2">+</button>
-                        </div>
-                    </div>
-
-                    <div class="checkbox-control">
-                        <input type="checkbox" id="countByTensCheckbox">
-                        <label for="countByTensCheckbox">Contar por decenas</label>
-                    </div>
-
-                    <button id="calculateBtn">Calcular</button>
-                </div>
-
-                <div class="instructions">
-                    <p><span class="bold-number">1</span> Utiliza la línea numérica para sumar. Selecciona el número de
-                        inicio y los pasos a sumar con las "píldoras" interactivas. La línea se adaptará
-                        automáticamente.
-                    </p>
-                    <p>Observa cómo cada paso se dibuja individualmente. Si activas "Contar por decenas" y el número a
-                        sumar
-                        es grande, los saltos serán de 10 en 10, ideal para números mayores.</p>
+            <div class="number-line-section">
+                <div class="number-line-display" id="numberLineDisplay">
+                    <!-- La línea horizontal -->
+                    <div class="line"></div>
+                    <!-- Contenedor para los puntos numéricos (se extiende horizontalmente) -->
+                    <div class="number-points-container" id="numberPointsContainer"></div>
+                    <!-- SVG para los saltos animados y sus etiquetas -->
+                    <svg id="jumpSvg" width="100%" height="100%" viewBox="0 0 1000 100"
+                        preserveAspectRatio="xMidYMid meet">
+                        <defs>
+                            <!-- Flecha para los saltos que apunta hacia abajo sobre la línea -->
+                            <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="5" refY="10" orient="auto">
+                                <polygon points="0 0, 10 0, 5 10" fill="#0984e3" />
+                            </marker>
+                        </defs>
+                        <!-- Los paths y textos de los saltos se añadirán aquí con JS -->
+                    </svg>
                 </div>
             </div>
-        </main>
 
-        <script src="script.js"></script>
-    </body>
+            <div class="equation-display">
+                <span id="num1Span" class="red-text">4</span> <span class="operator">+</span>
+                <span id="num2Span" class="blue-text">5</span> <span class="operator">=</span>
+                <span id="resultSpan" class="black-text">9</span>
+            </div>
 
-    </html>
+            <div class="input-controls">
+                <div class="number-pill-group">
+                    <label>Empezar en el número:</label>
+                    <div class="number-pill red-pill" id="num1Pill">
+                        <button class="pill-btn minus-btn" data-target="num1">-</button>
+                        <span class="pill-value" id="num1PillValue">4</span>
+                        <button class="pill-btn plus-btn" data-target="num1">+</button>
+                    </div>
+                </div>
+
+                <div class="number-pill-group">
+                    <label>Sumar estos pasos:</label>
+                    <div class="number-pill blue-pill" id="num2Pill">
+                        <button class="pill-btn minus-btn" data-target="num2">-</button>
+                        <span class="pill-value" id="num2PillValue">5</span>
+                        <button class="pill-btn plus-btn" data-target="num2">+</button>
+                    </div>
+                </div>
+
+                <div class="checkbox-control">
+                    <input type="checkbox" id="countByTensCheckbox">
+                    <label for="countByTensCheckbox">Contar por decenas</label>
+                </div>
+
+                <button id="calculateBtn">Calcular</button>
+            </div>
+
+            <div class="instructions">
+                <p><span class="bold-number">1</span> Utiliza la línea numérica para sumar. Selecciona el número de
+                    inicio y los pasos a sumar con las "píldoras" interactivas. La línea se adaptará
+                    automáticamente.
+                </p>
+                <p>Observa cómo cada paso se dibuja individualmente. Si activas "Contar por decenas" y el número a
+                    sumar
+                    es grande, los saltos serán de 10 en 10, ideal para números mayores.</p>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

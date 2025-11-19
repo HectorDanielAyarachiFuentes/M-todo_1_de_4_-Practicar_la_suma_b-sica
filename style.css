@@ -1,30 +1,64 @@
 :root {
     /* Modern Vibrant Palette */
-    --color-bg-gradient-start: #e0c3fc;
-    --color-bg-gradient-end: #8ec5fc;
-
-    --color-glass-bg: rgba(255, 255, 255, 0.7);
-    --color-glass-border: rgba(255, 255, 255, 0.5);
-    --color-glass-shadow: rgba(0, 0, 0, 0.1);
-
-    --color-primary: #6c5ce7;
-    /* Vibrant Violet */
-    --color-primary-hover: #5b4bc4;
-
-    --color-accent-red: #ff7675;
-    /* Soft Coral */
-    --color-accent-blue: #0984e3;
-    /* Bright Blue */
-    --color-text-main: #2d3436;
-    --color-text-muted: #636e72;
-
-    --font-ui: 'Outfit', sans-serif;
-    --font-hand: 'Patrick Hand', cursive;
-
     --radius-lg: 20px;
     --radius-md: 12px;
     --radius-sm: 8px;
     --radius-pill: 40px;
+
+    /* Light Mode Defaults */
+    --color-bg-gradient-start: #e0c3fc;
+    --color-bg-gradient-end: #8ec5fc;
+    --color-glass-bg: rgba(255, 255, 255, 0.85);
+    --color-glass-border: rgba(255, 255, 255, 0.8);
+    --color-glass-shadow: rgba(0, 0, 0, 0.1);
+
+    --color-primary: #6c5ce7;
+    --color-primary-hover: #5b4bc4;
+
+    --color-accent-red: #ff7675;
+    --color-accent-blue: #0984e3;
+
+    --color-text-main: #2d3436;
+    --color-text-muted: #636e72;
+
+    --color-input-bg: white;
+
+    --color-line-bg: rgba(255, 255, 255, 0.3);
+    --color-line-border: rgba(255, 255, 255, 0.4);
+    --color-line-track: rgba(0, 0, 0, 0.05);
+    --color-line-thumb: #b2bec3;
+    --color-line-thumb-hover: #636e72;
+
+    --color-pill-btn-bg: #f1f2f6;
+    --color-pill-btn-hover: #dfe6e9;
+
+    --font-ui: 'Outfit', sans-serif;
+    --font-hand: 'Patrick Hand', cursive;
+}
+
+body.dark-mode {
+    /* Dark Mode Palette */
+    --color-bg-gradient-start: #2d3436;
+    --color-bg-gradient-end: #000000;
+
+    --color-glass-bg: rgba(30, 30, 30, 0.85);
+    --color-glass-border: rgba(255, 255, 255, 0.1);
+    --color-glass-shadow: rgba(0, 0, 0, 0.5);
+
+    --color-text-main: #dfe6e9;
+    --color-text-muted: #b2bec3;
+
+    --color-input-bg: #2d3436;
+
+    --color-line-bg: rgba(255, 255, 255, 0.05);
+    --color-line-border: rgba(255, 255, 255, 0.1);
+
+    --color-line-track: rgba(255, 255, 255, 0.1);
+    --color-line-thumb: #636e72;
+    --color-line-thumb-hover: #b2bec3;
+
+    --color-pill-btn-bg: #636e72;
+    --color-pill-btn-hover: #b2bec3;
 }
 
 html,
@@ -71,13 +105,13 @@ body::before {
 }
 
 .glass-card {
-    background: rgba(255, 255, 255, 0.85);
+    background: var(--color-glass-bg);
     /* More opaque for better readability */
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.8);
+    border: 1px solid var(--color-glass-border);
     border-radius: var(--radius-lg);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 10px 30px var(--color-glass-shadow);
     padding: 30px 40px;
     /* Increased from 20px 30px */
     width: 100%;
@@ -106,7 +140,7 @@ body::before {
     align-items: center;
     margin-bottom: 15px;
     /* Reduced margin */
-    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    border-bottom: 1px solid var(--color-glass-border);
     padding-bottom: 10px;
     /* Reduced padding */
 }
@@ -140,10 +174,10 @@ body::before {
 .number-line-section {
     margin-bottom: 15px;
     position: relative;
-    background: rgba(255, 255, 255, 0.3);
+    background: var(--color-line-bg);
     border-radius: var(--radius-md);
     padding: 10px 0;
-    border: 1px solid rgba(255, 255, 255, 0.4);
+    border: 1px solid var(--color-line-border);
 }
 
 .number-line-display {
@@ -167,18 +201,18 @@ body::before {
 }
 
 .number-line-display::-webkit-scrollbar-track {
-    background: rgba(0, 0, 0, 0.05);
+    background: var(--color-line-track);
     border-radius: 4px;
     margin: 0 20px;
 }
 
 .number-line-display::-webkit-scrollbar-thumb {
-    background: #b2bec3;
+    background: var(--color-line-thumb);
     border-radius: 4px;
 }
 
 .number-line-display::-webkit-scrollbar-thumb:hover {
-    background: #636e72;
+    background: var(--color-line-thumb-hover);
 }
 
 /* Line positioning */
@@ -361,7 +395,7 @@ body::before {
 .number-pill {
     display: flex;
     align-items: center;
-    background: white;
+    background: var(--color-input-bg);
     padding: 2px;
     border-radius: var(--radius-pill);
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
@@ -383,7 +417,7 @@ body::before {
 }
 
 .pill-btn {
-    background: #f1f2f6;
+    background: var(--color-pill-btn-bg);
     border: none;
     width: 28px;
     height: 28px;
@@ -398,7 +432,7 @@ body::before {
 }
 
 .pill-btn:hover {
-    background: #dfe6e9;
+    background: var(--color-pill-btn-hover);
 }
 
 .pill-value {
@@ -444,7 +478,7 @@ body::before {
     display: flex;
     align-items: center;
     gap: 8px;
-    background: white;
+    background: var(--color-input-bg);
     padding: 6px 12px;
     border-radius: var(--radius-pill);
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
@@ -463,6 +497,34 @@ body::before {
     /* Readable size */
     cursor: pointer;
     user-select: none;
+    color: var(--color-text-main);
+}
+
+/* Dark Mode Toggle Button */
+.theme-toggle-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: var(--color-glass-bg);
+    border: 1px solid var(--color-glass-border);
+    color: var(--color-text-main);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+}
+
+.theme-toggle-btn:hover {
+    transform: rotate(15deg) scale(1.1);
+    background: var(--color-primary);
+    color: white;
 }
 
 /* Instructions */
